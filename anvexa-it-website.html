@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anvexa IT - Turning Ideas Into Digital Reality</title>
+    <meta name="description" content="At Anvexa IT, we craft world-class websites, apps, and digital strategies that help ambitious brands grow faster.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/10.16.4/framer-motion.min.js"></script>
+    <style>
+        :root {
+            --primary: #1E40AF;
+            --secondary: #9333EA;
+            --accent: #FACC15;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Animated Gradient Background */
+        .gradient-bg {
+            background: linear-gradient(-45deg, #1E40AF, #9333EA, #1E40AF, #7C3AED);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        /* Utility classes */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 10px 25px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: scale(1.05) translateY(-2px);
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.7s;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.9s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Grid layouts */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Portfolio grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f8f9fa;
+            height: 250px;
+            cursor: pointer;
+        }
+
+        .portfolio-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.8), rgba(147, 51, 234, 0.8));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .portfolio-card:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        /* Team cards */
+        .team-card {
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: rotate(2deg) scale(1.05);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* Contact form */
+        .form-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: transparent;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-label {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            color: #666;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .form-input:focus + .form-label,
+        .form-input:not(:placeholder-shown) + .form-label {
+            top: -0.5rem;
+            left: 0.75rem;
+            font-size: 0.875rem;
+            color: var(--primary);
+            background: white;
+            padding: 0 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #888;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.2);
+            background: var(--secondary);
+        }
+
+        /* Services icons */
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Why choose us icons */
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .grid-3, .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+        }
+
+        /* Animation classes for intersection observer */
+        .animate-fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-fade-up.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-fade-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-fade-left.in-view {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .animate-fade-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-fade-right.in-view {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Staggered animations */
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .stagger-item.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">Anvexa IT</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero gradient-bg">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Turning Ideas Into Digital Reality 🚀</h1>
+                    <p>At Anvexa IT, we craft world-class websites, apps, and digital strategies that help ambitious brands grow faster.</p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn-primary">Get a Free Quote</a>
+                        <a href="#portfolio" class="btn-secondary">See Our Work</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Preview -->
+        <section id="services-preview" class="section">
+            <div class="container">
+                <h2 class="animate-fade-up" style="text-align: center; margin-bottom: 3rem; font-size: 2.5rem; color: var(--primary);">Our Services</h2>
+                <div class="grid-3">
+                    <div class="card stagger-item">
+                        <div class="service-icon">💻</div>
+                        <h3>Web Development</h3>
+                        <p>Custom websites built with cutting-edge technologies for optimal performance and user experience.</p>
+                    </div>
+                    <div class="card stagger-item">
+                        <div class="service-icon">📱</div>
+                        <h3>App Development</h3>
+                        <p>Native and cross-platform mobile applications that engage users and drive business growth.</p>
+                    </div>
+                    <div class="card stagger-item">
+                        <div class="service-icon">⚙️</div>
+                        <h3>Software Solutions</h3>
+                        <p>Enterprise-grade software solutions tailored to streamline your business operations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section id="why-choose-us" class="section" style="background: #f8f9fa;">
+            <div class="container">
+                <h2 class="animate-fade-up" style="text-align: center; margin-bottom: 3rem; font-size: 2.5rem; color: var(--primary);">Why Choose Anvexa IT?</h2>
+                <div class="grid-3">
+                    <div class="animate-fade-up" style="text-align: center;">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Speed + Quality</h3>
+                        <p>We deliver high-quality solutions faster than the competition without compromising on excellence.</p>
+                    </div>
+                    <div class="animate-fade-up" style="text-align: center;">
+                        <div class="feature-icon">🎯</div>
+                        <h3>ROI Focused</h3>
+                        <p>Every project is designed with your return on investment in mind, ensuring measurable business impact.</p>
+                    </div>
+                    <div class="animate-fade-up" style="text-align: center;">
+                        <div class="feature-icon">🤝</div>
+                        <h3>Long-Term Partners</h3>
+                        <p>We build lasting relationships, providing ongoing support and growth strategies for your business.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Page -->
+        <section id="services" class="section">
+            <div class="container">
+                <h2 class="animate-fade-left" style="text-align: center; margin-bottom: 3rem; font-size: 2.5rem; color: var(--primary);">Complete Digital Solutions</h2>
+                <div class="grid-2">
+                    <div class="card stagger-item">
+                        <div class="service-icon">🌐</div>
+                        <h3>Web Development</h3>
+                        <p>Responsive, fast-loading websites built with modern frameworks and best practices for optimal performance and SEO.</p>
+                    </div>
+                    <div class="card stagger-item">
+                        <div class="service-icon">📱</div>
+                        <h3>App Development</h3>
+                        <p>iOS and Android applications with intuitive interfaces and robust backend systems for seamless user experiences.</p>
+                    </div>
+                    <div class="card stagger-item">
+                        <div class="service-icon">⚙️</div>
+                        <h3>Software Solutions</h3>
+                        <p>Custom enterprise software, CRM systems, and automation tools designed to optimize your business processes.</p>
+                    </div>
+                    <div class="card stagger-item">
+                        <div class="service-icon">🔌</div>
+                        <h3>Addons & Plugins</h3>
+                        <p>Extend your platform's functionality with custom plugins and integrations for enhanced capabilities.</p>
+                    </div>
+                    <div class="card stagger-item">
+                        <div class="service-icon">🎨</div>
+                        <h3>Theme Development</h3>
+                        <p>Custom WordPress, Shopify, and other CMS themes that reflect your brand and drive conversions.</p>
+                    </div>
+                    <div class="card stagger-item">
+                        <div class="service-icon">✨</div>
+                        <h3>Brand & Graphic Design</h3>
+                        <p>Complete brand identity packages including logos, color schemes, and marketing materials that make you stand out.</p>
+                    </div>
+                    <div class="card stagger-item">
+                        <div class="service-icon">📈</div>
+                        <h3>Marketing & PPC</h3>
+                        <p>Data-driven marketing strategies and PPC campaigns that maximize your reach and conversion rates.</p>
+                    </div>
+                    <div class="card stagger-item">
+                        <div class="service-icon">🏷️</div>
+                        <h3>Logo & Banner Design</h3>
+                        <p>Professional logo design and marketing banners that capture your brand essence and attract customers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio -->
+        <section id="portfolio" class="section" style="background: #f8f9fa;">
+            <div class="container">
+                <h2 class="animate-fade-right" style="text-align: center; margin-bottom: 3rem; font-size: 2.5rem; color: var(--primary);">Our Success Stories</h2>
+                <div class="portfolio-grid">
+                    <div class="portfolio-card stagger-item">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=250&fit=crop" alt="E-Commerce Project">
+                        <div class="portfolio-overlay">
+                            <div>
+                                <h3>ShopBD E-Commerce Platform</h3>
+                                <p>300% Revenue Increase in 8 Months</p>
+                                <span style="font-size: 0.9rem; opacity: 0.8;">Complete marketplace solution with advanced analytics</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card stagger-item">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=250&fit=crop" alt="SaaS Platform">
+                        <div class="portfolio-overlay">
+                            <div>
+                                <h3>EduManage School Portal</h3>
+                                <p>500+ Schools Now Using Our Platform</p>
+                                <span style="font-size: 0.9rem; opacity: 0.8;">Comprehensive school management system</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card stagger-item">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=250&fit=crop" alt="Brand Identity">
+                        <div class="portfolio-overlay">
+                            <div>
+                                <h3>TechCorp Brand Transformation</h3>
+                                <p>Complete Digital Identity Overhaul</p>
+                                <span style="font-size: 0.9rem; opacity: 0.8;">Logo, website, and marketing materials redesign</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card stagger-item">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop" alt="Mobile App">
+                        <div class="portfolio-overlay">
+                            <div>
+                                <h3>MediCare Doctor Booking App</h3>
+                                <p>100K+ Downloads in First Year</p>
+                                <span style="font-size: 0.9rem; opacity: 0.8;">Healthcare appointment management solution</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card stagger-item">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=250&fit=crop" alt="Corporate Website">
+                        <div class="portfolio-overlay">
+                            <div>
+                                <h3>FinanceHub Corporate Portal</h3>
+                                <p>400% Lead Generation Boost</p>
+                                <span style="font-size: 0.9rem; opacity: 0.8;">Modern financial services website with CRM integration</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card stagger-item">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop" alt="Data Analytics">
+                        <div class="portfolio-overlay">
+                            <div>
+                                <h3>RetailInsight Analytics Dashboard</h3>
+                                <p>Real-time Business Intelligence Platform</p>
+                                <span style="font-size: 0.9rem; opacity: 0.8;">Custom data visualization and reporting system</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 4rem;">
+                    <h2 class="animate-fade-up" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;">About Anvexa IT</h2>
+                    <p class="animate-fade-up" style="font-size: 1.2rem; max-width: 800px; margin: 0 auto; color: #666;">
+                        Founded in 2020 by four passionate technologists, Anvexa IT emerged from a shared vision to bridge the gap between innovative technology and business success. We combine deep technical expertise with creative problem-solving to deliver digital solutions that don't just meet expectations—they exceed them. Every project we undertake is a testament to our commitment to excellence and our belief that great technology should drive meaningful business outcomes.
+                    </p>
+                </div>
+                
+                <!-- Team Section -->
+                <h3 class="animate-fade-left" style="text-align: center; margin-bottom: 3rem; font-size: 2rem; color: var(--secondary);">Meet Our Expert Team</h3>
+                <div class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                    <div class="team-card stagger-item">
+                        <div class="team-avatar">SA</div>
+                        <h4>Saklan Ahmed</h4>
+                        <p style="color: var(--primary); margin-bottom: 0.5rem;">CEO & Lead Developer</p>
+                        <p style="font-size: 0.9rem; color: #666;">Visionary leader with expertise in full-stack development and business strategy. Specializes in React, Node.js, and cloud architecture.</p>
+                    </div>
+                    <div class="team-card stagger-item">
+                        <div class="team-avatar">SH</div>
+                        <h4>Shihab Rahman</h4>
+                        <p style="color: var(--primary); margin-bottom: 0.5rem;">CTO & Backend Architect</p>
+                        <p style="font-size: 0.9rem; color: #666;">Technology innovator focused on scalable backend systems, API development, and database optimization. Expert in Python, Java, and DevOps.</p>
+                    </div>
+                    <div class="team-card stagger-item">
+                        <div class="team-avatar">SK</div>
+                        <h4>Sakir Hassan</h4>
+                        <p style="color: var(--primary); margin-bottom: 0.5rem;">Creative Director & UX Designer</p>
+                        <p style="font-size: 0.9rem; color: #666;">Design perfectionist crafting exceptional user experiences and brand identities. Master of Figma, Adobe Creative Suite, and user psychology.</p>
+                    </div>
+                    <div class="team-card stagger-item">
+                        <div class="team-avatar">AH</div>
+                        <h4>Ahsan Khan</h4>
+                        <p style="color: var(--primary); margin-bottom: 0.5rem;">Digital Marketing Strategist</p>
+                        <p style="font-size: 0.9rem; color: #666;">Growth hacker specializing in SEO, PPC campaigns, and social media marketing. Drives digital transformation and ROI optimization.</p>
+                    </div>
+                </div>
+
+                <!-- Mission Statement -->
+                <div class="animate-fade-up" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 3rem; border-radius: 12px; text-align: center; margin-top: 4rem; color: white;">
+                    <h3 style="margin-bottom: 1rem; font-size: 1.8rem;">Our Mission</h3>
+                    <p style="font-size: 1.1rem; opacity: 0.9;">To empower businesses across Bangladesh and beyond with cutting-edge digital solutions that transform ideas into profitable realities. We believe in building long-term partnerships, not just completing projects—delivering sustainable growth through innovation, reliability, and exceptional craftsmanship.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section" style="background: #f8f9fa;">
+            <div class="container">
+                <h2 class="animate-fade-up" style="text-align: center; margin-bottom: 3rem; font-size: 2.5rem; color: var(--primary);">Get In Touch</h2>
+                <div class="grid-2">
+                    <div class="animate-fade-left">
+                        <div class="card">
+                            <h3 style="margin-bottom: 2rem; color: var(--secondary);">Send us a message</h3>
+                            <form id="contact-form">
+                                <div class="form-group">
+                                    <input type="text" class="form-input" id="name" placeholder=" " required>
+                                    <label class="form-label" for="name">Your Name</label>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" class="form-input" id="email" placeholder=" " required>
+                                    <label class="form-label" for="email">Your Email</label>
+                                </div>
+                                <div class="form-group">
+                                    <textarea class="form-input" id="message" rows="5" placeholder=" " required></textarea>
+                                    <label class="form-label" for="message">Your Message</label>
+                                </div>
+                                <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="animate-fade-right">
+                        <div class="card">
+                            <h3 style="margin-bottom: 2rem; color: var(--secondary);">Contact Information</h3>
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">📞 Phone</h4>
+                                <p>+880 1756-789012</p>
+                            </div>
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">✉️ Email</h4>
+                                <p>hello@anvexait.com</p>
+                            </div>
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">📍 Office</h4>
+                                <p>Level 5, House 45, Road 27, Block J<br>Banani, Dhaka 1213, Bangladesh</p>
+                            </div>
+                            <div class="social-icons">
+                                <a href="#" class="social-icon">📘</a>
+                                <a href="#" class="social-icon">💼</a>
+                                <a href="#" class="social-icon">📷</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Google Map Embed -->
+                        <div class="card" style="margin-top: 2rem; padding: 0; overflow: hidden;">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.0977349996143!2d90.39515731536281!3d23.79374179458515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70c15ea1de1%3A0x97856381e88fb311!2sBanani%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1635959404807!5m2!1sen!2sbd" 
+                                width="100%" 
+                                height="200" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Banner -->
+        <section class="section gradient-bg">
+            <div class="container">
+                <div class="animate-fade-up" style="text-align: center; color: white;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Ready to Transform Your Digital Presence?</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">Join 200+ satisfied clients across Bangladesh who've accelerated their growth with Anvexa IT's innovative solutions</p>
+                    <a href="#contact" class="btn-secondary" style="font-size: 1.1rem; padding: 15px 30px;">Start Your Digital Journey Today</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3 style="color: var(--accent); margin-bottom: 1rem;">Anvexa IT</h3>
+                    <p style="margin-bottom: 1rem;">Turning ideas into digital reality with innovative solutions that drive business growth across Bangladesh and beyond.</p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com/anvexait" class="social-icon" target="_blank">📘</a>
+                        <a href="https://linkedin.com/company/anvexait" class="social-icon" target="_blank">💼</a>
+                        <a href="https://instagram.com/anvexait" class="social-icon" target="_blank">📷</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: var(--accent); margin-bottom: 1rem;">Quick Links</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem;"><a href="#home" style="color: #ccc; text-decoration: none;">Home</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#services" style="color: #ccc; text-decoration: none;">Services</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#portfolio" style="color: #ccc; text-decoration: none;">Portfolio</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#about" style="color: #ccc; text-decoration: none;">About</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#contact" style="color: #ccc; text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--accent); margin-bottom: 1rem;">Services</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem;"><a href="#services" style="color: #ccc; text-decoration: none;">Web Development</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#services" style="color: #ccc; text-decoration: none;">App Development</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#services" style="color: #ccc; text-decoration: none;">Software Solutions</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#services" style="color: #ccc; text-decoration: none;">Brand Design</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#services" style="color: #ccc; text-decoration: none;">Digital Marketing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--accent); margin-bottom: 1rem;">Contact Info</h4>
+                    <p style="margin-bottom: 0.5rem; color: #ccc;">📞 +880 1756-789012</p>
+                    <p style="margin-bottom: 0.5rem; color: #ccc;">✉️ hello@anvexait.com</p>
+                    <p style="color: #ccc;">📍 Level 5, House 45, Road 27<br>Banani, Dhaka 1213, Bangladesh</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Anvexa IT. All rights reserved. | Proudly serving businesses across Bangladesh 🇧🇩</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.animate-fade-up, .animate-fade-left, .animate-fade-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Staggered animations for cards
+        const staggerObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const staggerItems = entry.target.querySelectorAll('.stagger-item');
+                    staggerItems.forEach((item, index) => {
+                        setTimeout(() => {
+                            item.classList.add('in-view');
+                        }, index * 200);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe sections with stagger items
+        document.querySelectorAll('.grid-3, .grid-2, .portfolio-grid').forEach(el => {
+            staggerObserver.observe(el);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80; // Account for fixed navbar
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Contact form handling
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple validation
+            if (name && email && message) {
+                // Simulate form submission
+                alert('Thank you for your message! We\'ll get back to you soon.');
+                this.reset();
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+
+        // Mobile menu toggle (basic implementation)
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', function() {
+            // Toggle mobile menu - you can enhance this with proper mobile menu styles
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Enhanced hover effects for portfolio cards
+        document.querySelectorAll('.portfolio-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Enhanced hover effects for service cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 25px 50px rgba(30, 64, 175, 0.15)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+            });
+        });
+
+        // Parallax effect for hero section (subtle)
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.1}px)`;
+            }
+        });
+
+        // Add loading animation
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Enhanced floating label functionality
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.parentElement.classList.remove('focused');
+                }
+            });
+        });
+
+        // Add dynamic year to footer
+        document.querySelector('.footer-bottom p').innerHTML = 
+            `&copy; ${new Date().getFullYear()} Anvexa IT. All rights reserved. | Proudly serving businesses across Bangladesh 🇧🇩`;
+
+        // Performance optimization: Lazy load images
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src || img.src;
+                        img.classList.remove('lazy');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+
+        // Add typing effect to hero headline (optional enhancement)
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Initialize typing effect after page load
+        setTimeout(() => {
+            const heroTitle = document.querySelector('.hero h1');
+            if (heroTitle) {
+                const originalText = heroTitle.textContent;
+                typeWriter(heroTitle, originalText, 80);
+            }
+        }, 1000);
+
+        // Add scroll progress indicator
+        function addScrollProgress() {
+            const progressBar = document.createElement('div');
+            progressBar.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 0%;
+                height: 3px;
+                background: linear-gradient(90deg, var(--primary), var(--secondary));
+                z-index: 9999;
+                transition: width 0.3s ease;
+            `;
+            document.body.appendChild(progressBar);
+
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                progressBar.style.width = scrolled + '%';
+            });
+        }
+
+        // Initialize scroll progress
+        addScrollProgress();
+
+        // Add cursor trail effect (optional enhancement)
+        function createCursorTrail() {
+            const trail = [];
+            const trailLength = 10;
+
+            for (let i = 0; i < trailLength; i++) {
+                const dot = document.createElement('div');
+                dot.style.cssText = `
+                    position: fixed;
+                    width: 4px;
+                    height: 4px;
+                    background: var(--accent);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 9999;
+                    opacity: ${1 - i / trailLength};
+                    transition: opacity 0.5s ease;
+                `;
+                document.body.appendChild(dot);
+                trail.push(dot);
+            }
+
+            document.addEventListener('mousemove', (e) => {
+                trail.forEach((dot, index) => {
+                    setTimeout(() => {
+                        dot.style.left = e.clientX + 'px';
+                        dot.style.top = e.clientY + 'px';
+                    }, index * 20);
+                });
+            });
+        }
+
+        // Uncomment to enable cursor trail
+        // createCursorTrail();
+    </script>
+</body>
+</html>
